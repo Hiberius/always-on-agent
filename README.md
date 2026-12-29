@@ -1,45 +1,27 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Always-On Agent: an Agent Skill for building a personal AI agent that runs continuously on your own Mac, with approval gates and a read-only first pass" src="assets/hero-dark.svg" width="100%">
-  </picture>
-</p>
+<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Your AI agent works while you sleep. A laptop working at night under the moon, asking for permission: Can I send it?"></picture></a></p>
 
-<h1 align="center">Always-On Agent</h1>
+# Build an AI agent that works on your Mac while you sleep
 
-<p align="center"><b>Build a personal AI agent that runs continuously on your own machine: the four layers to keep separate, waking a laptop that sleeps, approval gates, and a read-only first pass that maps projects and credentials without ever reading a secret's value.</b></p>
+This skill teaches your coding agent to build a personal assistant that lives on your own computer. It wakes the Mac when something arrives, asks before it sends or deletes anything, and the model never sees your passwords. You start with a script that looks at your projects and changes nothing.
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f.svg"></a>
-  <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-6E56CF">
-  <img alt="No network calls" src="https://img.shields.io/badge/network-never-8f9bb8">
-  <img alt="27 tests" src="https://img.shields.io/badge/tests-27%20passing-2ea44f">
-</p>
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: First it looks around and touches nothing. When something arrives, a small server wakes the Mac. Before anything that matters, it asks you."></picture></p>
 
-<p align="center">
-  <code>npx skills add Hiberius/always-on-agent</code>
-</p>
+```bash
+npx skills add Hiberius/always-on-agent
+```
 
-<p align="center">
-  <sub>Works with Claude Code, Claude Desktop, Codex, Cursor, Windsurf, OpenClaw and
-  anything else that reads a <code>SKILL.md</code>.</sub>
-</p>
-
----
-
+Works with Claude Code, Claude Desktop, Codex, Cursor and any agent that reads a `SKILL.md`. Python 3.8 or later, no dependencies, no network calls, 26 tests, MIT.
 
 ## Phase zero: look before you touch
 
-The first thing an agent does on your machine must be *incapable* of doing harm. Not
-careful. Incapable.
+The first thing an agent does on your machine must be unable to do harm, however badly it
+behaves.
 
 ```bash
 python3 scripts/survey.py secrets ~/
 ```
 ```
-Key NAMES only. No value in this output was ever read into memory.
+Key names only. Values are discarded and never shown.
 
 /Users/you/work/api/.env  (7 keys, 4 sensitive)   <- TRACKED BY GIT
     STRIPE_SECRET_KEY, DB_PASSWORD, JWT_SECRET, WEBHOOK_SIGNING_KEY
@@ -52,7 +34,7 @@ Key NAMES only. No value in this output was ever read into memory.
 
 It reads the name on the left of the assignment and discards everything else before
 returning anything. The test suite plants a canary value in every fixture and asserts it
-never appears in any output. That is the contract, not a promise.
+never appears in any output.
 
 ## What it does
 
@@ -62,17 +44,9 @@ never appears in any output. That is the contract, not a promise.
 | `secrets` | Which files hold credentials and what the keys are called. Never a value. Exits non-zero on a credentials file tracked by git |
 | `stale` | Projects untouched for a month with uncommitted work, which is how things get lost on a laptop |
 
-
 ## How it works inside
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-light.svg">
-    <img alt="How an always-on personal agent works: a gateway that never sleeps queues and signs, the machine wakes, the loop runs behind approval gates" src="assets/diagram-dark.svg" width="100%">
-  </picture>
-</p>
-
+<p><picture><source media="(max-width: 767px)" srcset=".github/how-phone.webp"><img src=".github/how.webp" width="100%" alt="A gateway that never sleeps, a machine that does: event, gateway, wake the mac, agent loop, approval tier, vault, face, first pass"></picture></p>
 
 ## The status board
 
@@ -97,7 +71,7 @@ PROFILE  who you are, what you do    private, gitignored, replaceable
 VAULT    secrets                     the model never sees a value
 ```
 
-**The engine is publishable, the profile is not.** Two directories, one gitignored, no
+**Keep the engine and your profile apart.** Two directories, one gitignored, no
 client name ever inside the engine. That split is what lets you open-source the useful
 half, and retrofitting it means auditing every file you have written.
 
@@ -118,55 +92,51 @@ On macOS use `launchd`, not cron: launchd runs a job missed during sleep.
 ## The phone channel, one rule
 
 **Official channels only.** An unofficial client for a messaging platform gets the number
-banned, and on a working phone that is the number your clients use. Not an inconvenience,
-your business line.
+banned, and on a working phone that is the number your clients use.
 
-## Four states, and the fourth is the point
+## The four states of an agent
 
 **working** · **waiting for you** · **idle** · **drifting**
 
 An agent forty minutes into something nobody asked for is the failure that actually
 happens, and it is invisible unless you have named it.
 
+## Install
 
-## Documentation
+One skill:
 
-- [`SKILL.md`](SKILL.md) — the skill itself, what the agent reads
-- [`references/architecture.md`](references/architecture.md) — the four layers, wake architecture, launchd against cron, channel options, approval tiers, cost
-- [`references/first-run.md`](references/first-run.md) — the read-only first pass, its five rules, what to fix first, what to build after
+```bash
+npx skills add Hiberius/always-on-agent
+```
 
-
-## Related skills
-
-- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)** — an agent reads text other people wrote
-- **[whatsapp-receptionist-builder](https://github.com/Hiberius/whatsapp-receptionist-builder)** — the same queue and idempotency thinking, hosted
-- **[bank-statement-to-table](https://github.com/Hiberius/bank-statement-to-table)** — processing private documents without sending them anywhere
-
-All ten in one install:
+Or all ten, from inside Claude Code:
 
 ```
 /plugin marketplace add Hiberius/hiberius-skills
 ```
 
+## Documentation
 
-## Work with me
+- [`SKILL.md`](SKILL.md): the skill itself, what the agent reads
+- [`references/architecture.md`](references/architecture.md): the four layers, wake architecture, launchd against cron, channel options, approval tiers, cost
+- [`references/first-run.md`](references/first-run.md): the read-only first pass, its five rules, what to fix first, what to build after
 
-I build the systems these skills came out of: performance marketing infrastructure,
-lead pipelines, ad account tooling, internal automation, and products on the Cloudflare
-edge stack. If you need something like this built properly, I take on freelance and
-contract work.
+## Related skills
 
-**[Christian Calabro — github.com/Hiberius](https://github.com/Hiberius)**
+- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)**: an agent reads text other people wrote
+- **[whatsapp-receptionist-builder](https://github.com/Hiberius/whatsapp-receptionist-builder)**: the same queue and idempotency thinking, hosted
+- **[bank-statement-to-table](https://github.com/Hiberius/bank-statement-to-table)**: processing private documents without sending them anywhere
 
-Performance marketing · media buying · TypeScript · Cloudflare Workers · Next.js · Python
+## Who makes this
 
----
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=always-on-agent) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We can build one for your business, on your machines and with your rules.
+
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=always-on-agent)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Contributing
 
-Issues and pull requests welcome. The rule for a change to the skill itself: it has to
-be something you learned by getting it wrong once, not something you read in the docs.
+Issues and pull requests are welcome.
 
 ## License
 
-MIT. No network calls, no telemetry, no dependencies.
+MIT.

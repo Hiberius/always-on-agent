@@ -208,7 +208,7 @@ def cmd_secrets(args):
     if args.json:
         print(json.dumps(findings, indent=2))
         return 0
-    print("Key NAMES only. No value in this output was ever read into memory.\n")
+    print("Key names only. Values are discarded and never shown.\n")
     exposed = []
     for f in findings[:args.limit]:
         flag = ""
