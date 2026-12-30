@@ -1,4 +1,4 @@
-<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Your AI agent works while you sleep. A laptop working at night under the moon, asking for permission: Can I send it?"></picture></a></p>
+<p><a href="#install"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset=".github/cover-still-phone.webp"><source media="(prefers-reduced-motion: reduce)" srcset=".github/cover-still.webp"><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Your AI agent works while you sleep. A laptop working at night under the moon, asking for permission: Can I send it?"></picture></a></p>
 
 # Build an AI agent that works on your Mac while you sleep
 
